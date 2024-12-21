@@ -36,3 +36,15 @@ CREATE TABLE `group_buy_discount` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_discount_id` (`discount_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `sku` (
+  `id` int(11) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增ID',
+  `source` varchar(8) NOT NULL COMMENT '渠道',
+  `channel` varchar(8) NOT NULL COMMENT '来源',
+  `goods_id` varchar(16) NOT NULL COMMENT '商品ID',
+  `goods_name` varchar(128) NOT NULL COMMENT '商品名称',
+  `original_price` decimal(10,2) NOT NULL COMMENT '商品价格',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品信息';
