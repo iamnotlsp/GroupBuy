@@ -40,9 +40,6 @@ CREATE TABLE `group_buy_activity` (
   `id` bigint(11) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增',
   `activity_id` bigint(8) NOT NULL COMMENT '活动ID',
   `activity_name` varchar(128) NOT NULL COMMENT '活动名称',
-  `source` varchar(8) NOT NULL COMMENT '来源',
-  `channel` varchar(8) NOT NULL COMMENT '渠道',
-  `goods_id` varchar(12) NOT NULL COMMENT '商品ID',
   `discount_id` varchar(8) NOT NULL COMMENT '折扣ID',
   `group_type` tinyint(1) NOT NULL DEFAULT '0' COMMENT '拼团方式（0自动成团、1达成目标拼团）',
   `take_limit_count` int(4) NOT NULL DEFAULT '1' COMMENT '拼团次数限制',
@@ -73,6 +70,18 @@ CREATE TABLE `group_buy_discount` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_discount_id` (`discount_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `sc_sku_activity` (
+  `id` int(11) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增ID',
+  `source` varchar(8) NOT NULL COMMENT '渠道',
+  `channel` varchar(8) NOT NULL COMMENT '来源',
+  `activity_id` bigint(8) NOT NULL COMMENT '活动ID',
+  `goods_id` varchar(16) NOT NULL COMMENT '商品ID',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_sc_goodsid` (`source`,`channel`,`goods_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='渠道商品活动配置关联表';
 
 CREATE TABLE `sku` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增ID',
