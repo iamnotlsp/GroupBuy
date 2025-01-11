@@ -82,6 +82,7 @@ CREATE TABLE `group_buy_order` (
   `pay_price` decimal(8,2) NOT NULL COMMENT '支付价格',
   `target_count` int(5) NOT NULL COMMENT '目标数量',
   `complete_count` int(5) NOT NULL COMMENT '完成数量',
+  `lock_count` int(5) NOT NULL COMMENT '锁单数量',
   `status` tinyint(1) NOT NULL DEFAULT '0' COMMENT '状态（0-拼单中、1-完成、2-失败）',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
