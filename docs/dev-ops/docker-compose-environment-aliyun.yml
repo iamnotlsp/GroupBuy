@@ -83,6 +83,23 @@ services:
       redis:
         condition: service_healthy
 
+  # rabbitmq
+  # Credentials omitted.
+  # rabbitmq-plugins enable rabbitmq_management
+  rabbitmq:
+    image: registry.cn-hangzhou.aliyuncs.com/xfg-studio/rabbitmq:3.12.9
+    container_name: rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    command: rabbitmq-server
+    volumes:
+      - ./rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins
+
 networks:
   my-network:
     driver: bridge
