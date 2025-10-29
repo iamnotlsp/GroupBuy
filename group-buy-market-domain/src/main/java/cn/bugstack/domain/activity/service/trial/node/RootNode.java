@@ -26,14 +26,16 @@ public class RootNode extends AbstractGroupBuyMarketSupport<MarketProductEntity,
     @Resource
     private SwitchNode switchNode;
 
+    //RootNode节点作为第一个执行的节点，负责初步处理请求参数并将其路由到适当的下一个节点（SwitchNode）
     @Override
     protected TrialBalanceEntity doApply(MarketProductEntity requestParameter, DefaultActivityStrategyFactory.DynamicContext dynamicContext) throws Exception {
         log.info("拼团商品查询试算服务-RootNode userId:{} requestParameter:{}", requestParameter.getUserId(), JSON.toJSONString(requestParameter));
-        // 参数判断
+        // 参数判断是否为空 为空就报错
         if (StringUtils.isBlank(requestParameter.getUserId()) || StringUtils.isBlank(requestParameter.getGoodsId()) ||
                 StringUtils.isBlank(requestParameter.getSource()) || StringUtils.isBlank(requestParameter.getChannel())) {
             throw new AppException(ResponseCode.ILLEGAL_PARAMETER.getCode(), ResponseCode.ILLEGAL_PARAMETER.getInfo());
         }
+        // 重回路由
         return router(requestParameter, dynamicContext);
     }
 

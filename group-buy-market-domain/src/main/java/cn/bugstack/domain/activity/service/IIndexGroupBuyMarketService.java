@@ -10,6 +10,7 @@ import cn.bugstack.domain.activity.model.entity.TrialBalanceEntity;
  */
 public interface IIndexGroupBuyMarketService {
 
+    // 首页营销试算
     TrialBalanceEntity indexMarketTrial(MarketProductEntity marketProductEntity) throws Exception;
 
 }

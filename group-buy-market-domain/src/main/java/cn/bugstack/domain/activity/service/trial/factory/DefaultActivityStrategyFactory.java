@@ -26,6 +26,7 @@ public class DefaultActivityStrategyFactory {
         this.rootNode = rootNode;
     }
 
+    //
     public StrategyHandler<MarketProductEntity, DynamicContext, TrialBalanceEntity> strategyHandler() {
         return rootNode;
     }
