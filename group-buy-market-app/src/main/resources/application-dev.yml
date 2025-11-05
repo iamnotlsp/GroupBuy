@@ -41,7 +41,7 @@ redis:
   sdk:
     config:
       host: ${HOST}
-      port: 16379
+      port: 6379
       pool-size: 10
       min-idle-size: 5
       idle-timeout: 30000
@@ -50,6 +50,7 @@ redis:
       retry-interval: 1000
       ping-interval: 60000
       keep-alive: true
+      password: ${PASSWORD}
 
 # 日志
 logging:
