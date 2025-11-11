@@ -14,7 +14,9 @@ public class LinkArmory<T, D, R> {
 
     @SafeVarargs
     public LinkArmory(String linkName, ILogicHandler<T, D, R>... logicHandlers) {
+        //用 linkName 创建了一个链表（链路）实例
         logicLink = new BusinessLinkedList<>(linkName);
+        //把每个处理器依次追加到链表尾部
         for (ILogicHandler<T, D, R> logicHandler: logicHandlers){
             logicLink.add(logicHandler);
         }

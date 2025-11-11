@@ -52,6 +52,7 @@ public class TradeRepository implements ITradeRepository {
                 .build();
     }
 
+    //事务确保数据一致性
     @Transactional(timeout = 500)
     @Override
     public MarketPayOrderEntity lockMarketPayOrder(GroupBuyOrderAggregate groupBuyOrderAggregate) {
@@ -84,12 +85,14 @@ public class TradeRepository implements ITradeRepository {
             groupBuyOrderDao.insert(groupBuyOrder);
         } else {
             // 更新记录 - 如果更新记录不等于1，则表示拼团已满，抛出异常
+            // sql语句 where lock_count < target_count
             int updateAddTargetCount = groupBuyOrderDao.updateAddLockCount(teamId);
             if (1 != updateAddTargetCount) {
                 throw new AppException(ResponseCode.E0005);
             }
         }
 
+        // 接下来构建拼团订单明细
         // 使用 RandomStringUtils.randomNumeric 替代公司里使用的雪花算法UUID
         String orderId = RandomStringUtils.randomNumeric(12);
         GroupBuyOrderList groupBuyOrderListReq = GroupBuyOrderList.builder()
@@ -111,6 +114,7 @@ public class TradeRepository implements ITradeRepository {
             // 写入拼团记录
             groupBuyOrderListDao.insert(groupBuyOrderListReq);
         } catch (DuplicateKeyException e) {
+            // 出现唯一键冲突，一个用户不能重复锁单
             throw new AppException(ResponseCode.INDEX_EXCEPTION);
         }
 
@@ -123,6 +127,8 @@ public class TradeRepository implements ITradeRepository {
 
     @Override
     public GroupBuyProgressVO queryGroupBuyProgress(String teamId) {
+        //查询这个团的整体进度
+        //比如关联的活动ID 目标人数 拼团完成人数 锁单人数
         GroupBuyOrder groupBuyOrder = groupBuyOrderDao.queryGroupBuyProgress(teamId);
         if (null == groupBuyOrder) return null;
         return GroupBuyProgressVO.builder()

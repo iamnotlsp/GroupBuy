@@ -9,6 +9,8 @@ import cn.bugstack.infrastructure.dao.po.CrowdTags;
 import cn.bugstack.infrastructure.dao.po.CrowdTagsDetail;
 import cn.bugstack.infrastructure.dao.po.CrowdTagsJob;
 import cn.bugstack.infrastructure.redis.IRedisService;
+import com.esotericsoftware.minlog.Log;
+import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RBitSet;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Repository;
@@ -20,6 +22,7 @@ import javax.annotation.Resource;
  * @description 人群标签仓储
  * @create 2024-12-28 13:12
  */
+@Slf4j
 @Repository
 public class TagRepository implements ITagRepository {
 
@@ -63,7 +66,11 @@ public class TagRepository implements ITagRepository {
             RBitSet bitSet = redisService.getBitSet(tagId);
             bitSet.set(redisService.getIndexFromUserId(userId), true);
         } catch (DuplicateKeyException ignore) {
-            // 忽略唯一索引冲突
+            // 唯一索引冲突
+            // 获取BitSet
+            RBitSet bitSet = redisService.getBitSet(tagId);
+            bitSet.set(redisService.getIndexFromUserId(userId), true);
+            log.error("用户已存在，重复添加 userId:{}", userId);
         }
     }
 

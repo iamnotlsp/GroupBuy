@@ -23,8 +23,13 @@ public class Rule02TradeRuleFactory {
     @Bean("demo01")
     public BusinessLinkedList<String, DynamicContext, XxxResponse> demo01(RuleLogic201 ruleLogic201, RuleLogic202 ruleLogic202) {
 
+        /*
+        在实例化LinkArmory时，会根据传入的linkname生成一个BusinessLinkedList（链路实体），
+        然后迭代所有的传入的 ILogicHandler，将他们依次加入到BusinessLinkedList后面，于是形成责任链
+         */
         LinkArmory<String, DynamicContext, XxxResponse> linkArmory = new LinkArmory<>("demo01", ruleLogic201, ruleLogic202);
 
+        //最后得到的是一个组装好的责任链BusinessLinkedList
         return linkArmory.getLogicLink();
     }
 
