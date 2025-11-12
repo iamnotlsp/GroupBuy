@@ -105,10 +105,12 @@ CREATE TABLE `group_buy_order_list` (
   `deduction_price` decimal(8,2) NOT NULL COMMENT '折扣金额',
   `status` tinyint(1) NOT NULL DEFAULT '0' COMMENT '状态；0初始锁定、1消费完成',
   `out_trade_no` varchar(12) NOT NULL COMMENT '外部交易单号-确保外部调用唯一幂等',
+  `biz_id` varchar(64) NOT NULL COMMENT '业务唯一ID',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_order_id` (`order_id`)
+  UNIQUE KEY `uq_order_id` (`order_id`),
+  KEY `idx_user_id_activity_id` (`user_id`,`activity_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `sc_sku_activity` (
