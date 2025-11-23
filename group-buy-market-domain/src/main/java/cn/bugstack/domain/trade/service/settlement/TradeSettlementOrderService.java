@@ -24,14 +24,14 @@ public class TradeSettlementOrderService implements ITradeSettlementOrderService
     @Override
     public TradePaySettlementEntity settlementMarketPayOrder(TradePaySuccessEntity tradePaySuccessEntity) {
         log.info("拼团交易-支付订单结算:{} outTradeNo:{}", tradePaySuccessEntity.getUserId(), tradePaySuccessEntity.getOutTradeNo());
-        // 1. 查询拼团信息
+        // 1. 查询拼团信息 - 个人拼团信息
         MarketPayOrderEntity marketPayOrderEntity = repository.queryMarketPayOrderEntityByOutTradeNo(tradePaySuccessEntity.getUserId(), tradePaySuccessEntity.getOutTradeNo());
         if (null == marketPayOrderEntity) {
             log.info("不存在的外部交易单号或用户已退单，不需要做支付订单结算:{} outTradeNo:{}", tradePaySuccessEntity.getUserId(), tradePaySuccessEntity.getOutTradeNo());
             return null;
         }
 
-        // 2. 查询组团信息
+        // 2. 查询组团信息 - 整体拼团信息
         GroupBuyTeamEntity groupBuyTeamEntity = repository.queryGroupBuyTeamByTeamId(marketPayOrderEntity.getTeamId());
 
         // 3. 构建聚合对象
@@ -41,7 +41,7 @@ public class TradeSettlementOrderService implements ITradeSettlementOrderService
                 .tradePaySuccessEntity(tradePaySuccessEntity)
                 .build();
 
-        // 4. 拼团交易结算
+        // 4. 拼团交易结算 - 这里会有很多结算的业务规则 - 更新拼团状态，更新订单状态，开启回调等
         repository.settlementMarketPayOrder(groupBuyTeamSettlementAggregate);
 
         // 5. 返回结算信息 - 公司中开发这样的流程时候，会根据外部需要进行值的设置

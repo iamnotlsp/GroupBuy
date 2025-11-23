@@ -15,6 +15,7 @@ import javax.annotation.Resource;
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
  * @description 拼团交易结算服务测试
+ * 用户支付后，对拼团信息进行修改，并且开始结算回调
  * @create 2025-01-26 18:59
  */
 @Slf4j
