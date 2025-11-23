@@ -17,6 +17,8 @@ import javax.annotation.Resource;
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
  * @description 营销交易服务
+ * 我疑惑这个和ITradeLockOrderServiceTest测的有什么不同
+ * 都是测锁单，这个是测controller的，那个是测service的
  * @create 2025-01-11 14:20
  */
 @Slf4j

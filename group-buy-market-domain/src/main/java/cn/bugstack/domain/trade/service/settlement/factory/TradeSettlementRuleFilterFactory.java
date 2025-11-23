@@ -27,6 +27,10 @@ import org.springframework.stereotype.Service;
 @Service
 public class TradeSettlementRuleFilterFactory {
 
+    //T,D,R分别指代请求参数类型、动态上下文类型、返回结果类型
+    //这里请求参数是 TradeSettlementRuleCommandEntity
+    //动态上下文是 DynamicContext
+    //返回结果是 TradeSettlementRuleFilterBackEntity
     @Bean("tradeSettlementRuleFilter")
     public BusinessLinkedList<TradeSettlementRuleCommandEntity,
             TradeSettlementRuleFilterFactory.DynamicContext, TradeSettlementRuleFilterBackEntity> tradeSettlementRuleFilter(
