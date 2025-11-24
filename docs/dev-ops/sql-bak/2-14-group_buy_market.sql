@@ -86,6 +86,7 @@ CREATE TABLE `group_buy_order` (
   `status` tinyint(1) NOT NULL DEFAULT '0' COMMENT '状态（0-拼单中、1-完成、2-失败）',
   `valid_start_time` datetime NOT NULL COMMENT '拼团开始时间',
   `valid_end_time` datetime NOT NULL COMMENT '拼团结束时间',
+  `notify_url` varchar(512) NOT NULL COMMENT '回调地址',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
@@ -126,7 +127,8 @@ CREATE TABLE `notify_task` (
   `parameter_json` varchar(256) NOT NULL COMMENT '参数对象',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_team_id` (`team_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `sc_sku_activity` (
