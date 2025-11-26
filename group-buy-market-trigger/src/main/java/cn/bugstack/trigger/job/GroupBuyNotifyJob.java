@@ -21,6 +21,7 @@ public class GroupBuyNotifyJob {
     @Resource
     private ITradeSettlementOrderService tradeSettlementOrderService;
 
+    // 每15秒执行将所有未执行的回调方法 执行一次
     @Scheduled(cron = "0/15 * * * * ?")
     public void exec() {
         try {

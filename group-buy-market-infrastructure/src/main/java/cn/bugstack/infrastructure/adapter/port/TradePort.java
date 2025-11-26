@@ -27,6 +27,7 @@ public class TradePort implements ITradePort {
 
     @Override
     public String groupBuyNotify(NotifyTaskEntity notifyTask) throws Exception {
+        // 分布式锁 锁为每个teamId独有的
         RLock lock = redisService.getLock(notifyTask.lockKey());
         try {
             // group-buy-market 拼团服务端会被部署到多台应用服务器上，那么就会有很多任务一起执行。这个时候要进行抢占，避免被多次执行

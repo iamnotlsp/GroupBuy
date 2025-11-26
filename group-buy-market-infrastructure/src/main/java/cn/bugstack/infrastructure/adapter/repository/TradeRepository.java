@@ -245,7 +245,7 @@ public class TradeRepository implements ITradeRepository {
             // 查询拼团交易完成外部单号列表
             List<String> outTradeNoList = groupBuyOrderListDao.queryGroupBuyCompleteOrderOutTradeNoListByTeamId(groupBuyTeamEntity.getTeamId());
 
-            // 拼团完成写入回调任务记录
+            // 拼团完成写入回调任务记录，写到数据库中
             NotifyTask notifyTask = new NotifyTask();
             notifyTask.setActivityId(groupBuyTeamEntity.getActivityId());
             notifyTask.setTeamId(groupBuyTeamEntity.getTeamId());
@@ -273,6 +273,7 @@ public class TradeRepository implements ITradeRepository {
 
     @Override
     public List<NotifyTaskEntity> queryUnExecutedNotifyTaskList() {
+        // 查询未执行的通知任务
         List<NotifyTask> notifyTaskList = notifyTaskDao.queryUnExecutedNotifyTaskList();
         if (notifyTaskList.isEmpty()) return new ArrayList<>();
 
