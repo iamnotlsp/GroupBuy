@@ -35,6 +35,7 @@ public class MarketNode extends AbstractGroupBuyMarketSupport<MarketProductEntit
     /**
      * <a href="https://bugstack.cn/md/road-map/spring-dependency-injection.html">Spring 注入详细说明</a>
      */
+    //Spring 会扫描所有实现了 IDiscountCalculateService 的 Bean，并把它们全部放进这个 Map
     @Resource
     private Map<String, IDiscountCalculateService> discountCalculateServiceMap;
     @Resource
@@ -78,6 +79,8 @@ public class MarketNode extends AbstractGroupBuyMarketSupport<MarketProductEntit
         }
 
         // 优惠试算
+        // 根据折扣优惠计划String类型，从Spring容器中得到对应的折扣计算服务
+        // 所对应的折扣计算服务都加上了@Service注解，并实现了IDiscountCalculateService接口
         IDiscountCalculateService discountCalculateService = discountCalculateServiceMap.get(groupBuyDiscount.getMarketPlan());
         if (null == discountCalculateService) {
             log.info("不存在{}类型的折扣计算服务，支持类型为:{}", groupBuyDiscount.getMarketPlan(), JSON.toJSONString(discountCalculateServiceMap.keySet()));

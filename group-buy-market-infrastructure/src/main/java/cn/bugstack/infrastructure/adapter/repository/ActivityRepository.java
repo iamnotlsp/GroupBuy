@@ -128,6 +128,7 @@ public class ActivityRepository implements IActivityRepository {
         groupBuyOrderListReq.setActivityId(activityId);
         groupBuyOrderListReq.setUserId(userId);
         groupBuyOrderListReq.setCount(ownerCount);
+        //查询用户拼单明细
         List<GroupBuyOrderList> groupBuyOrderLists = groupBuyOrderListDao.queryInProgressUserGroupBuyOrderDetailListByUserId(groupBuyOrderListReq);
         if (null == groupBuyOrderLists || groupBuyOrderLists.isEmpty()) return null;
 

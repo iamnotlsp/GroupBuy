@@ -87,6 +87,7 @@ public class MarketTradeController implements IMarketTradeService {
             }
 
             // 判断拼团锁单是否完成了目标
+            // 锁单数是否等于目标数
             if (StringUtils.isNotBlank(teamId)) {
                 GroupBuyProgressVO groupBuyProgressVO = tradeOrderService.queryGroupBuyProgress(teamId);
                 if (null != groupBuyProgressVO && Objects.equals(groupBuyProgressVO.getTargetCount(), groupBuyProgressVO.getLockCount())) {
@@ -168,6 +169,12 @@ public class MarketTradeController implements IMarketTradeService {
         }
     }
 
+    /**
+     * 拼团营销结算（也就是付钱后进行结算）
+     * 比如结算前进行规则过滤（是否黑名单，是否外部单号）
+     * 再比如更新订单，组队明细
+     * 还有如果拼单人数达标，写入回调任务表
+     */
     @RequestMapping(value = "settlement_market_pay_order", method = RequestMethod.POST)
     @Override
     public Response<SettlementMarketPayOrderResponseDTO> settlementMarketPayOrder(@RequestBody SettlementMarketPayOrderRequestDTO requestDTO) {

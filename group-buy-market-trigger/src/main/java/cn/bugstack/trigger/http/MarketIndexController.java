@@ -39,8 +39,10 @@ public class MarketIndexController implements IMarketIndexService {
     @Override
     public Response<GoodsMarketResponseDTO> queryGroupBuyMarketConfig(@RequestBody GoodsMarketRequestDTO requestDTO) {
         try {
+            //查询商品信息，拼团组队个人和非个人信息，拼团组队总统计信息
             log.info("查询拼团营销配置开始:{} goodsId:{}", requestDTO.getUserId(), requestDTO.getGoodsId());
 
+            //空参校验
             if (StringUtils.isBlank(requestDTO.getUserId()) || StringUtils.isBlank(requestDTO.getSource()) || StringUtils.isBlank(requestDTO.getChannel()) || StringUtils.isBlank(requestDTO.getGoodsId())) {
                 return Response.<GoodsMarketResponseDTO>builder()
                         .code(ResponseCode.ILLEGAL_PARAMETER.getCode())
@@ -60,8 +62,11 @@ public class MarketIndexController implements IMarketIndexService {
             GroupBuyActivityDiscountVO groupBuyActivityDiscountVO = trialBalanceEntity.getGroupBuyActivityDiscountVO();
             Long activityId = groupBuyActivityDiscountVO.getActivityId();
 
-            // 2. 查询拼团组队
-            List<UserGroupBuyOrderDetailEntity> userGroupBuyOrderDetailEntities = indexGroupBuyMarketService.queryInProgressUserGroupBuyOrderDetailList(activityId, requestDTO.getUserId(), 1, 2);
+            // 2. 查询这个商品拼团组队
+            // 只查询两种数据，个人参与的拼团（一条） + 其他非个人拼团（两条）
+            List<UserGroupBuyOrderDetailEntity> userGroupBuyOrderDetailEntities =
+                    indexGroupBuyMarketService.queryInProgressUserGroupBuyOrderDetailList(activityId,
+                            requestDTO.getUserId(), 1, 2);
 
             // 3. 统计拼团数据
             TeamStatisticVO teamStatisticVO = indexGroupBuyMarketService.queryTeamStatisticByActivityId(activityId);
