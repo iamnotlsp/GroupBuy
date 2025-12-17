@@ -3,6 +3,7 @@ package cn.bugstack.domain.activity.service.trial.thread;
 import cn.bugstack.domain.activity.adapter.repository.IActivityRepository;
 import cn.bugstack.domain.activity.model.valobj.GroupBuyActivityDiscountVO;
 import cn.bugstack.domain.activity.model.valobj.SCSkuActivityVO;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.concurrent.Callable;
 
@@ -11,6 +12,7 @@ import java.util.concurrent.Callable;
  * @description 查询营销配置任务
  * @create 2024-12-21 09:46
  */
+@Slf4j
 public class QueryGroupBuyActivityDiscountVOThreadTask implements Callable<GroupBuyActivityDiscountVO> {
 
     /**
@@ -50,6 +52,7 @@ public class QueryGroupBuyActivityDiscountVOThreadTask implements Callable<Group
     public GroupBuyActivityDiscountVO call() throws Exception {
         // 判断是否存在可用的活动ID
         Long availableActivityId = activityId;
+        log.info("异步查询商品活动配置");
         if (null == activityId){
             // 查询渠道商品活动配置关联配置
             SCSkuActivityVO scSkuActivityVO = activityRepository.querySCSkuActivityBySCGoodsId(source, channel, goodsId);

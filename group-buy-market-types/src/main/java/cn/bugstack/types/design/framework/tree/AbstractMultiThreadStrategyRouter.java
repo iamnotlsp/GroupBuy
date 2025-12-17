@@ -28,7 +28,6 @@ public abstract class AbstractMultiThreadStrategyRouter<T, D, R> implements Stra
     @Override
     public R apply(T requestParameter, D dynamicContext) throws Exception {
         // 异步加载数据
-        // 还没完成
         multiThread(requestParameter, dynamicContext);
         // 业务流程受理
         // 从RootNode节点开始执行
