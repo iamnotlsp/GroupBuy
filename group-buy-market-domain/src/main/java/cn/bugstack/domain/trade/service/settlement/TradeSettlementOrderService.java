@@ -76,7 +76,9 @@ public class TradeSettlementOrderService implements ITradeSettlementOrderService
                 .build();
 
         // 4. 拼团交易结算 - 这里会有很多结算的业务规则 - 更新拼团状态，更新订单状态，开启回调等
-        boolean isNotify = repository.settlementMarketPayOrder(groupBuyTeamSettlementAggregate);
+        // 如果锁单人数达到目标人数，创建回调任务
+        // 如果不达标返回的是null
+        NotifyTaskEntity notifyTaskEntity = repository.settlementMarketPayOrder(groupBuyTeamSettlementAggregate);
 
         // 5. 组队回调处理 - 处理失败也会有定时任务补偿，通过这样的方式，可以减轻任务调度，提高时效性
         // 如果结算任务完成，开始回调
