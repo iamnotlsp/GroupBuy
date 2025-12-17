@@ -61,10 +61,6 @@ public class TagRepository implements ITagRepository {
 
         try {
             crowdTagsDetailDao.addCrowdTagsUserId(crowdTagsDetailReq);
-
-            // 获取BitSet
-            RBitSet bitSet = redisService.getBitSet(tagId);
-            bitSet.set(redisService.getIndexFromUserId(userId), true);
         } catch (DuplicateKeyException ignore) {
             // 唯一索引冲突
             // 获取BitSet
@@ -72,6 +68,10 @@ public class TagRepository implements ITagRepository {
             bitSet.set(redisService.getIndexFromUserId(userId), true);
             log.error("用户已存在，重复添加 userId:{}", userId);
         }
+
+        // 获取BitSet
+        RBitSet bitSet = redisService.getBitSet(tagId);
+        bitSet.set(redisService.getIndexFromUserId(userId), true);
     }
 
     @Override
